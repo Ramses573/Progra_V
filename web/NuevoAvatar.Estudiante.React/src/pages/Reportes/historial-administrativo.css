@@ -1,0 +1,7 @@
+.historial-consulta > button.btn {
+    align-self: end;
+    justify-self: start;
+    width: auto;
+    min-height: 36px;
+    padding: 8px 14px;
+}

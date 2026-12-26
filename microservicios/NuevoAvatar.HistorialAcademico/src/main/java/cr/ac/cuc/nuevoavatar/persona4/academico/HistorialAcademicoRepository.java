@@ -8,6 +8,10 @@ public class HistorialAcademicoRepository {
     private final DatosRemotos datos;
     public record Alumno(String tipoIdentificacion, String identificacion, String nombre) {}
 
+    public List<Alumno> alumnosTodos() {
+        return ordenarAlumnos(datos.listar("Expediente", "Estudiante", Map.of()).stream());
+    }
+
     public List<Alumno> alumnosDelProfesor(Integer profesorId) {
         var identificaciones = new LinkedHashSet<String>();
         for (var grupo : datos.listar("Grupo", "Grupo", Map.of("ProfesorId", profesorId))) {
@@ -16,9 +20,13 @@ public class HistorialAcademicoRepository {
                 identificaciones.add(texto(matricula, "IdentificacionEstudiante"));
             }
         }
-        return identificaciones.stream().map(id -> datos.buscar("Expediente", "Estudiante", "Identificacion", id))
-                .flatMap(Optional::stream)
-                .map(alumno -> new Alumno(texto(alumno, "TipoIdentificacion"),
+        return ordenarAlumnos(identificaciones.stream()
+                .map(id -> datos.buscar("Expediente", "Estudiante", "Identificacion", id))
+                .flatMap(Optional::stream));
+    }
+
+    private List<Alumno> ordenarAlumnos(java.util.stream.Stream<Map<String, Object>> alumnos) {
+        return alumnos.map(alumno -> new Alumno(texto(alumno, "TipoIdentificacion"),
                         texto(alumno, "Identificacion"), texto(alumno, "NombreCompleto")))
                 .sorted(Comparator.comparing(Alumno::nombre, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER))
                         .thenComparing(Alumno::identificacion)).toList();

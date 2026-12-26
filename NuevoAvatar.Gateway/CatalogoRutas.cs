@@ -104,7 +104,7 @@ public static class CatalogoRutas
         rutas.Add(new("/gateway/mat/historialacademico", "/historialacademico", "HistorialAcademico", 8090,
             ["GET"], ["ADMINISTRADOR", "PROFESOR"]));
         rutas.Add(new("/gateway/mat/historialacademico/alumnos", "/historialacademico/alumnos",
-            "HistorialAcademico", 8090, ["GET"], Profesor));
+            "HistorialAcademico", 8090, ["GET"], ["ADMINISTRADOR", "PROFESOR"]));
         foreach (var (recurso, servicio, puerto) in new[] {
             ("factura", "Factura", 8093), ("pago", "Pago", 8094), ("notificar", "Notificacion", 8095) })
             rutas.Add(new($"/gateway/fin/{recurso}", $"/{recurso}", servicio, puerto, Crud, Admin, true));

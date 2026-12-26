@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { TablaReporte } from './TablaReporte.jsx'
+import './historial-administrativo.css'
 
 const columnas = [
     { titulo: 'Código', valor: item => item.codigoCurso },
@@ -23,7 +24,6 @@ export function HistorialAdministrativo({ cliente, auditarExportacion, esProfeso
     const [intento, setIntento] = useState(0)
 
     useEffect(() => {
-        if (!esProfesor) return
         let vigente = true
         setAlumnos(null)
         setErrorAlumnos('')
@@ -60,28 +60,30 @@ export function HistorialAdministrativo({ cliente, auditarExportacion, esProfeso
     const visibles = delAnio?.filter(item => !periodo || String(item.periodoId) === periodo)
 
     return <section className="panel">
-        <form className="filters" onSubmit={consultar}>
+        <form className="filters historial-consulta" onSubmit={consultar}>
             <label className="field">Tipo de identificación
-                {esProfesor ? <select value={tipo} disabled={cargando || !alumnos?.length} required
+                <select value={tipo} disabled={cargando || !alumnos?.length} required
                     onChange={evento => { setTipo(evento.target.value); setIdentificacion(''); setFilas(null); setError('') }}>
                     <option value="">Seleccioná un tipo</option>
                     {tipos.map(valor => <option key={valor}>{valor}</option>)}
-                </select> : <input value={tipo} onChange={evento => setTipo(evento.target.value)} required />}
+                </select>
             </label>
             <label className="field">Identificación
-                {esProfesor ? <select value={identificacion} disabled={cargando || !alumnosDelTipo.length} required
+                <select value={identificacion} disabled={cargando || !alumnosDelTipo.length} required
                     onChange={evento => { setIdentificacion(evento.target.value); setFilas(null); setError('') }}>
                     <option value="">Seleccioná un alumno</option>
                     {alumnosDelTipo.map(alumno => <option key={alumno.identificacion} value={alumno.identificacion}>
                         {alumno.nombre} · {alumno.identificacion}
                     </option>)}
-                </select> : <input value={identificacion} onChange={evento => setIdentificacion(evento.target.value)} required />}
+                </select>
             </label>
-            <button className="btn btn-primary" type="submit" disabled={cargando || !tipo || !identificacion}>Consultar historial</button>
+            <button className="btn btn-primary" type="submit"
+                disabled={cargando || !alumnosDelTipo.some(alumno => alumno.identificacion === identificacion)}>Consultar historial</button>
         </form>
-        {esProfesor && !alumnos && !errorAlumnos && <p role="status">Cargando alumnos asignados…</p>}
-        {esProfesor && alumnos?.length === 0 && <p role="status">No hay alumnos con matrícula activa en tus grupos.</p>}
-        {esProfesor && errorAlumnos && <p role="alert">{errorAlumnos}{' '}
+        {!alumnos && !errorAlumnos && <p role="status">Cargando alumnos…</p>}
+        {alumnos?.length === 0 && <p role="status">{esProfesor
+            ? 'No hay alumnos con matrícula activa en tus grupos.' : 'No hay alumnos registrados.'}</p>}
+        {errorAlumnos && <p role="alert">{errorAlumnos}{' '}
             <button type="button" onClick={() => setIntento(valor => valor + 1)}>Reintentar</button>
         </p>}
         {cargando && <p role="status">Cargando historial…</p>}

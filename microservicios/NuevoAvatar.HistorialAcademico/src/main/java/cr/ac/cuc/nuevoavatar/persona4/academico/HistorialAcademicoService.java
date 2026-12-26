@@ -51,11 +51,12 @@ public class HistorialAcademicoService {
 
     public List<HistorialAcademicoRepository.Alumno> alumnos(String token, String usuario) {
         var sesion = seguridad.obtenerSesion(token);
-        if (!sesion.usuarioID().equalsIgnoreCase(usuario) || !"PROFESOR".equalsIgnoreCase(sesion.rol())
-                || sesion.profesorId() == null) {
+        boolean administrador = "ADMINISTRADOR".equalsIgnoreCase(sesion.rol());
+        boolean profesor = "PROFESOR".equalsIgnoreCase(sesion.rol()) && sesion.profesorId() != null;
+        if (!sesion.usuarioID().equalsIgnoreCase(usuario) || (!administrador && !profesor)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Consulta de alumnos no autorizada");
         }
-        return repositorio.alumnosDelProfesor(sesion.profesorId());
+        return administrador ? repositorio.alumnosTodos() : repositorio.alumnosDelProfesor(sesion.profesorId());
     }
 
     private List<HistorialAcademicoResponse> obtener(String tipo, String identificacion,

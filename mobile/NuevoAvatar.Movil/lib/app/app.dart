@@ -1,3 +1,5 @@
+// Keep the shared Flutter Material API until the mobile app migrates together.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../features/autenticacion/presentation/login.dart';
