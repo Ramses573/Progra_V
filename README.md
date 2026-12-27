@@ -1,6 +1,35 @@
-# Nuevo Avatar
+# Nuevo Avatar · Progra V
 
-Backend academico de Programacion V: 22 servicios REST en Java 25 y .NET 8, con una base SQL Server por servicio en la misma instancia accesible mediante Tailscale.
+**Sistema académico para gestionar la oferta de cursos y consultar información estudiantil.** Proyecto en equipo de Programación V con un portal web, una app móvil y servicios REST.
+
+## Qué problema resuelve
+
+El personal académico necesita administrar carreras, cursos y períodos, consultar historiales y generar listados. A la vez, los estudiantes necesitan encontrar sus cursos y notas del período correspondiente. Nuevo Avatar reúne esos flujos en un portal web y una aplicación móvil.
+
+## Capturas
+
+| Mantenimiento de cursos | Creación de períodos |
+| --- | --- |
+| ![Listado de cursos con filtros por carrera y nivel](docs/segundo_avance/pruebas/ramses/evidencias-reales/2026-11-10/capturas-ui-parciales/ADM10-cursos-listado.png) | ![Formulario para crear un período académico](docs/segundo_avance/pruebas/ramses/evidencias-reales/2026-11-10/capturas-ui-parciales/ADM12-periodos-modal.png) |
+
+Capturas de las pruebas del módulo administrativo. [Ver todas las evidencias](docs/segundo_avance/pruebas/ramses/evidencias-reales/2026-11-10/capturas-ui-parciales).
+
+## Arquitectura y modelo de datos
+
+El portal web usa React y el cliente móvil usa Flutter. Un API Gateway en .NET enruta las solicitudes hacia servicios REST en Java 25 y .NET 8. La configuración del proyecto distribuye los datos en bases SQL Server por servicio.
+
+El diagrama muestra el modelo relacional de referencia, con las tablas de seguridad, gestión académica, matrícula y finanzas.
+
+[![Diagrama relacional de Nuevo Avatar](PrograV%20Diagrama%20completo.jpeg)](PrograV%20Diagrama%20completo.jpeg)
+
+[Ver la distribución de las bases por servicio](db/por_servicio/README.md).
+
+## Mi aporte · Ramses573
+
+- **Historial académico administrativo.** Implementé la consulta del historial y ajusté el filtro para que el profesor vea al alumnado que tiene asignado. [Implementación](https://github.com/Ramses573/Progra_V/commit/e9622c3) · [Filtro por profesor](https://github.com/Ramses573/Progra_V/commit/84883bd)
+- **Listados de estudiantes.** Implementé la consulta y exportación de listados y mejoré la carga de datos por período. [Consulta y exportación](https://github.com/Ramses573/Progra_V/commit/4f04305) · [Carga por período](https://github.com/Ramses573/Progra_V/commit/915f950)
+- **Portal estudiantil.** Ajusté las consultas de cursos y notas por período y el filtro por año del historial propio. [Cursos y notas](https://github.com/Ramses573/Progra_V/commit/8b9cf09) · [Historial](https://github.com/Ramses573/Progra_V/commit/6f90fae)
+- **App móvil.** Implementé «Mis cursos» en Flutter y conecté la pantalla con la sesión del estudiante. [Pantalla móvil](https://github.com/Ramses573/Progra_V/commit/a4d51c6) · [Integración con la sesión](https://github.com/Ramses573/Progra_V/commit/2777c2d)
 
 ## Ejecutar
 
@@ -16,7 +45,7 @@ python tools/preparar-cuentas.py --aplicar
 powershell -NoProfile -File tools/compilar-servicios.ps1
 ```
 
-Para esta copia de trabajo, las bases y cuentas ya fueron preparadas. Los dos accesos de operacion son:
+Con las bases y cuentas preparadas, usa estos comandos desde la raíz del repositorio:
 
 ```powershell
 .\iniciar.bat
