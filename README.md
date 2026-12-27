@@ -2,6 +2,8 @@
 
 **Sistema académico para gestionar la oferta de cursos y consultar información estudiantil.** Proyecto en equipo de Programación V con un portal web, una app móvil y servicios REST.
 
+Esta es mi copia de portafolio del proyecto en equipo. La rama `ramses` reúne la versión presentada aquí. [Repositorio principal del equipo](https://github.com/JoseMoralesC/Progra_V).
+
 ## Qué problema resuelve
 
 El personal académico necesita administrar carreras, cursos y períodos, consultar historiales y generar listados. A la vez, los estudiantes necesitan encontrar sus cursos y notas del período correspondiente. Nuevo Avatar reúne esos flujos en un portal web y una aplicación móvil.
